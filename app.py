@@ -1,15 +1,13 @@
-import os
-from flask import Flask
+import time
 
-app = Flask(__name__)
-
-@app.route('/')
-def pagina_principal():
+def mi_tarea_continua():
+    print("🤖 El Background Worker ha iniciado con éxito...")
     
-    # =======================================================
-    # 👇 BORRA EL EJEMPLO DE ABAJO Y PEGA AQUÍ TU SCRIPT 👇
-    # =======================================================
-    
+    while True:
+        # =======================================================
+        # 👇 AQUÍ VA TU SCRIPT REAL 👇
+        # =======================================================
+        
     from playwright.sync_api import sync_playwright
 import time
 import threading
@@ -135,12 +133,13 @@ if __name__ == "__main__":
     # Mantiene el script vivo en el servidor
     while True:
         time.sleep(1)
-    
-    # Al final de tu script, cambia tu 'print()' por un 'return' 
-    # para que se pueda ver en la pantalla del navegador:
-    return f"<h1>Resultado de mi script:</h1><p>{mensaje}</p>"
-
+        
+        # =======================================================
+        # 👆 AQUÍ TERMINA TU SCRIPT 👆
+        # =======================================================
+        
+        # Espera 60 segundos antes de volver a ejecutar el bucle
+        time.sleep(60) 
 
 if __name__ == '__main__':
-    puerto = int(os.environ.get("PORT", 5000))
-    app.run(host='0.0.0.0', port=puerto)
+    mi_tarea_continua()
